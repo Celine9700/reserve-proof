@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "network": "local-test-1",
+  "block_hash": "0x5f1c0e7a9b3d42688e1f7c5a0b9d3e2f4a6c8b0d1e3f5a7b9c0d2e4f6a8b1c3d",
+  "cutoff": "2026-01-31T00:00:00Z",
+  "asset": "test-usd",
+  "decimals": 2,
+  "units": "cent",
+  "snapshot_id": "snap-2026-01-31",
+  "population_count": 3
+}

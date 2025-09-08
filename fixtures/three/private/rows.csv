@@ -1,0 +1,4 @@
+customer_ref,snapshot_id,asset,amount_units,blinding
+cust-c7,snap-2026-01-31,test-usd,500,09f1fd9d03f0a9b4553274161bbf84755d5bca4696b343b370d29b6c7d2252
+cust-a2,snap-2026-01-31,test-usd,125,0bf2b716f99154755eb7f92b95387cca296cd0f2c21d7f901289a69805c125
+cust-b5,snap-2026-01-31,test-usd,375,daa27fb8dacb9e733ed08d59cb3f472758a5f17b6c15c659651ac042fa7b48
