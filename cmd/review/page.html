@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve check{{with .D.Snapshot}} {{.SnapshotID}}{{end}}</title>
+<style>
+:root { color-scheme: light dark; --ink: #1b1f24; --muted: #59636e; --line: #d5dae0; --bg: #fff; --ok: #1a6b35; --bad: #b3261e; --wait: #7a5200; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8eaed; --muted: #a3abb5; --line: #3a4149; --bg: #15181c; --ok: #7bd394; --bad: #ff9a92; --wait: #f0c060; } }
+body { margin: 0 auto; padding: 2rem 1rem 3rem; max-width: 46rem; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+p { margin: .25rem 0; }
+.muted { color: var(--muted); }
+section.line { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+section.line h2 { font-size: 1rem; margin: 0; }
+section.line p { grid-column: 1 / -1; color: var(--muted); }
+.status { font-weight: 600; }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .wait { color: var(--wait); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+</style>
+<h1>Reserve check</h1>
+{{with .D.Snapshot}}<p class="muted">{{.Asset}} on {{.Network}} at {{.Cutoff}}, snapshot {{.SnapshotID}}</p>{{end}}
+<p class="muted">Each line answers a different question. One passing line says nothing about the others.</p>
+
+<main>
+<section class="line" id="statement"><h2>Statement proof</h2><span class="status {{tone .D.StatementStatus}}">{{.D.StatementStatus}}</span>
+<p>{{if eq .D.StatementStatus "valid"}}The published total is the exact sum of {{.D.Count}} committed records. It does not show that every customer is among them.{{else}}The proof was not accepted. Nothing below can be relied on.{{end}}</p></section>
+
+<section class="line" id="inclusion"><h2>Your record</h2><span class="status {{tone .D.InclusionStatus}}">{{words .D.InclusionStatus}}</span>
+<p>{{if eq .D.InclusionStatus "included"}}Your balance of {{.R.AmountUnits}} {{.D.Snapshot.Units}} is in the published total. This covers your record only.{{else if eq .D.InclusionStatus "failed"}}Your receipt does not lead to the published total.{{else}}No customer receipt was given to this screen.{{end}}</p></section>
+
+<section class="line" id="roster"><h2>Roster reconciliation</h2><span class="status {{tone .D.RosterStatus}}">{{.D.RosterStatus}}</span>
+<p>{{if eq .D.RosterStatus "complete"}}The records match the approved customer list.{{else if eq .D.RosterStatus "incomplete"}}The records do not match the approved customer list, so the published total may be too low.{{else}}No usable comparison with a customer list. The published total may be too low.{{end}} {{if eq .D.RosterSource "operator-reported"}}This is the operator's own report and is outside the proof.{{else if eq .D.RosterSource "recomputed"}}Recomputed here from the private records.{{end}}</p></section>
+
+<section class="line" id="evidence"><h2>Wallet evidence</h2><span class="status {{tone .D.ReserveStatus}}">{{.D.ReserveStatus}}</span>
+<p>{{if eq .D.ReserveStatus "verified"}}All approved wallets signed{{range $i, $t := .D.SignedAt}}{{if $i}},{{end}} {{utc $t}}{{end}}. Balances are from {{.D.Snapshot.Cutoff}}. Evidence expires {{utc .D.EvidenceExpiresAt}}.{{else}}Required wallet evidence is missing, expired or inconsistent.{{end}}</p></section>
+
+<section class="line" id="coverage"><h2>Snapshot coverage</h2><span class="status {{if and (eq .D.CoverageStatus "covered") (ne .D.RosterStatus "complete")}}wait{{else}}{{tone .D.CoverageStatus}}{{end}}">{{.D.CoverageStatus}}</span>
+<p>{{if .D.DifferenceUnits}}Reserves {{.D.ReserveUnits}} minus published liabilities {{.D.LiabilityUnits}} is {{.D.DifferenceUnits}} {{.D.Snapshot.Units}}.{{if ne .D.RosterStatus "complete"}} The liabilities figure is not confirmed as complete.{{end}}{{else}}No figure is given because something required could not be established.{{end}}</p></section>
+</main>
+
+{{if .D.Reasons}}<h2>Reasons</h2>
+<ul>{{range .D.Reasons}}<li>{{.}}</li>{{end}}</ul>{{end}}
+
+<h2>What this cannot show</h2>
+<p class="muted">Sole control of the wallets, debts outside this list, or solvency after {{with .D.Snapshot}}{{.Cutoff}}{{else}}the cutoff{{end}}. Proving keys come from a local test setup. Checked {{utc .D.CheckedAt}}.</p>
+</html>
