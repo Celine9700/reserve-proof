@@ -1,0 +1,3 @@
+utc,go,cpus,gomaxprocs,accounts,capacity,tree_ms,tree_peak_mib,compile_ms,compile_peak_mib,constraints,setup_ms,setup_peak_mib,prove_and_self_check_ms,prove_and_self_check_peak_mib,verify_ms,verify_peak_mib,proof_bytes
+2026-12-29T06:48:20Z,go1.26.8,20,6,1000,1024,549.529,12,54734.168,1763,1865645,730369.049,2681,33626.939,2593,6.498,1396,164
+2026-12-29T08:05:18Z,go1.26.8,20,20,1000,1024,75.332,11,10676.533,1779,1865645,190114.135,2693,15255.702,2595,1.737,1398,164
