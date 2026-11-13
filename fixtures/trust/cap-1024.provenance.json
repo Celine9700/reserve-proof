@@ -1,0 +1,11 @@
+{
+  "capacity": 1024,
+  "scheme": "groth16-bn254",
+  "constraints": 1865645,
+  "gnark": "v0.16.5",
+  "created": "2026-12-29T07:09:47Z",
+  "ceremony": "TEST ONLY: local, single party, no ceremony. Whoever ran it could have kept the toxic waste and forged proofs.",
+  "circuit_sha256": "a1b735013491f400a1ae4e95e8c4f616707267f2316744cc6f743301cbf58fd4",
+  "proving_key_sha256": "8a1565aa5b733129e0bed47e055d854d5a2366adc2f17a6339e4edfc1e754be7",
+  "verifying_key_sha256": "3b0d3933c29d1ab67750ca9db5792fc8a1f2b4db746c2b460ee8aa3c50f2b451"
+}
