@@ -129,3 +129,8 @@ the pin.
   both come from the gnark project. The Rust program checks accounting only, not hashes.
 - Text fields hold 31 characters, too short for a full CAIP-19 token identifier.
 - `make setup` replaces the keys. Commit `fixtures/trust` and `internal/proof/pins.txt` together.
+
+## License
+
+The original Go code, Rust reference implementation and documentation are licensed
+under [Apache 2.0](LICENSE). Dependencies retain their own licenses.
